@@ -70,9 +70,8 @@ curl -O https://raw.githubusercontent.com/BitWarePI/WebSite/main/src/database/bi
 git clone -b main --single-branch https://github.com/BitWarePI/WebSite
 
 echo "Aguardando MySQL iniciar..."
-until docker exec mysql-bd mysqladmin ping -h "localhost" --silent; do
-    sleep 3
-done
+sleep 60
+sudo docker exec -i mysql-bd mysql -u root -pbitware100 < bitware_db.sql
 
 # Executando script SQL dentro do container
 sudo docker exec -i mysql-bd mysql -u root -pbitware100 < /bitware_db.sql
